@@ -1,0 +1,22 @@
+{
+  "pipeline_name": "sap_hana_p2p_dq_engine",
+  "primary_keys": {
+    "invoices": ["BELNR"],
+    "vendors": ["LIFNR"],
+    "pos": ["EBELN"]
+  },
+  "dq_rules": {
+    "high_value_threshold": 10000.0,
+    "allow_null_amount": false,
+    "require_approved_vendor": true
+  },
+  "tables": {
+    "bronze_vendors": "default.bronze_p2p_vendors",
+    "bronze_pos": "default.bronze_p2p_pos",
+    "bronze_invoices": "default.bronze_p2p_invoices",
+    "silver_valid": "default.silver_p2p_invoices_valid",
+    "silver_quarantine": "default.silver_p2p_dq_quarantine",
+    "gold_scorecard": "default.gold_p2p_vendor_scorecard",
+    "gold_metrics": "default.gold_p2p_dq_metrics"
+  }
+}
